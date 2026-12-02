@@ -1,10 +1,29 @@
+# searxng settings
 use_default_settings: true
 
+engines:
+  # disabled after 24 nov check as both were suspended, just removing them broke everything
+  - name: brave
+    disabled: true
+  - name: wikidata
+    disabled: true
+
 server:
-  limiter: false
-  image_proxy: true
+  # the secret key comes from SEARXNG_SECRET in the .env file, not here
+  limiter: false          # single local user so the limiter needs a separate valkey database
+  public_instance: false  # this is a private instance
+  image_proxy: true       # images load through searxng, so image hosts never see my browser
+  method: "POST"          # keeps searches out of the browser history and address bar
 
 search:
+  autocomplete: ""        # off, by default every keystroke would be sent to browser
   formats:
     - html
-    - json
+    - json                
+
+outgoing:
+  request_timeout: 3.0      # seconds to wait for each engine
+  max_request_timeout: 10.0
+  # proxies:
+  #   all://:
+  #     - socks5h://127.0.0.1:9050
